@@ -1,0 +1,943 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SecureAuth | Two-Factor Authentication</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ==================================
+         AUTHENTICATION PAGE
+    =================================== -->
+
+    <main id="authApp">
+
+        <div class="auth-background">
+
+            <div class="auth-decoration decoration-one"></div>
+            <div class="auth-decoration decoration-two"></div>
+
+            <!-- LEFT AUTHENTICATION CARD -->
+
+            <section class="auth-wrapper">
+
+                <div class="brand">
+                    <div class="brand-icon">S</div>
+                    <span>Secure<span class="brand-highlight">Auth</span></span>
+                </div>
+
+                <div class="auth-card">
+
+                    <div class="card-top">
+                        <div class="security-icon">🔐</div>
+                        <h1>Welcome Back</h1>
+                        <p>Verify your identity to access your secure account.</p>
+                    </div>
+
+                    <!-- PROGRESS INDICATOR -->
+
+                    <div class="progress-container">
+
+                        <div class="progress-step active" id="step1">
+                            <div class="step-circle">1</div>
+                            <span>Password</span>
+                        </div>
+
+                        <div class="progress-line" id="progressLine"></div>
+
+                        <div class="progress-step" id="step2">
+                            <div class="step-circle">2</div>
+                            <span>OTP Verification</span>
+                        </div>
+
+                    </div>
+
+                    <!-- PASSWORD VERIFICATION -->
+
+                    <div id="passwordSection">
+
+                        <div class="section-heading">
+                            <h2>Password Verification</h2>
+                            <p>Enter your password to continue.</p>
+                        </div>
+
+                        <label for="password">Password</label>
+
+                        <div class="input-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Enter your password"
+                                autocomplete="off"
+                            >
+
+                            <button
+                                type="button"
+                                class="eye-button"
+                                onclick="togglePassword()"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                        <div class="hint">
+                            <span>ⓘ</span>
+                            Password must contain at least 8 characters.
+                        </div>
+
+                        <p class="message" id="passwordMessage"></p>
+
+                        <button
+                            class="primary-button"
+                            onclick="validatePassword()"
+                        >
+                            Verify Password <span>→</span>
+                        </button>
+
+                        <div class="secure-note">
+                            <span>🛡️</span>
+                            Your authentication is protected.
+                        </div>
+
+                    </div>
+
+
+                    <!-- OTP VERIFICATION -->
+
+                    <div id="otpSection" class="hidden">
+
+                        <div class="section-heading">
+                            <h2>OTP Verification</h2>
+                            <p>Enter any 4-digit numeric OTP to continue.</p>
+                        </div>
+
+                        <label for="otp">One-Time Password</label>
+
+                        <input
+                            type="text"
+                            id="otp"
+                            class="otp-input"
+                            placeholder="Enter 4-digit OTP"
+                            maxlength="4"
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                        >
+
+                        <div class="hint">
+                            <span>ⓘ</span>
+                            Enter exactly 4 digits (0–9).
+                        </div>
+
+                        <p class="message" id="otpMessage"></p>
+
+                        <button
+                            class="primary-button"
+                            onclick="verifyOTP()"
+                        >
+                            Verify OTP <span>→</span>
+                        </button>
+
+                        <button
+                            class="back-button"
+                            onclick="goBack()"
+                        >
+                            ← Back to Password
+                        </button>
+
+                        <div class="secure-note">
+                            <span>🛡️</span>
+                            Second-level authentication.
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <p class="footer-text">
+                    © 2026 SecureAuth. Secure access made simple.
+                </p>
+
+            </section>
+
+
+            <!-- RIGHT CYBERSECURITY VISUAL PANEL -->
+
+            <section class="auth-visual">
+
+                <div class="visual-top-label">
+                    <span class="visual-live-dot"></span>
+                    ADVANCED SECURITY SYSTEM
+                </div>
+
+                <!-- CYBER ILLUSTRATION -->
+
+                <div class="cyber-art">
+
+                    <div class="cyber-ring ring-one"></div>
+                    <div class="cyber-ring ring-two"></div>
+                    <div class="cyber-ring ring-three"></div>
+
+                    <div class="cyber-orbit orbit-one"></div>
+                    <div class="cyber-orbit orbit-two"></div>
+
+                    <div class="cyber-shield">
+
+                        <div class="shield-inner">
+                            <span>✓</span>
+                        </div>
+
+                    </div>
+
+                    <div class="floating-lock lock-one">🔐</div>
+                    <div class="floating-lock lock-two">🛡️</div>
+                    <div class="floating-lock lock-three">⌑</div>
+
+                </div>
+
+
+                <!-- CYBER TEXT -->
+
+                <div class="visual-content">
+
+                    <span class="visual-tag">
+                        YOUR SECURITY MATTERS
+                    </span>
+
+                    <h2>
+                        One More Step.<br>
+                        <span>Complete Protection.</span>
+                    </h2>
+
+                    <p>
+                        Experience secure access through a two-layer
+                        authentication process powered by password
+                        and OTP verification.
+                    </p>
+
+                    <div class="visual-features">
+
+                        <div class="visual-feature">
+                            <span>✓</span>
+                            <div>
+                                <strong>Password Protection</strong>
+                                <small>First layer of authentication</small>
+                            </div>
+                        </div>
+
+                        <div class="visual-feature">
+                            <span>✓</span>
+                            <div>
+                                <strong>OTP Verification</strong>
+                                <small>Second layer of authentication</small>
+                            </div>
+                        </div>
+
+                        <div class="visual-feature">
+                            <span>✓</span>
+                            <div>
+                                <strong>Secure Dashboard</strong>
+                                <small>Access after successful verification</small>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="visual-footer">
+                    <span>SECUREAUTH</span>
+                    <span>● TWO-FACTOR AUTHENTICATION</span>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ==================================
+         FULL SCREEN DASHBOARD
+    =================================== -->
+
+    <main id="successSection" class="hidden">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">S</div>
+                <span>Secure<span class="brand-highlight">Auth</span></span>
+            </div>
+
+            <div class="sidebar-label">MAIN MENU</div>
+
+            <nav class="sidebar-nav">
+
+                <a
+                    href="#"
+                    class="nav-item active"
+                    onclick="showDashboardView('dashboard', this); return false;"
+                >
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a
+                    href="#"
+                    class="nav-item"
+                    onclick="showDashboardView('security', this); return false;"
+                >
+                    <span>◈</span>
+                    Security Overview
+                </a>
+
+                <a
+                    href="#"
+                    class="nav-item"
+                    onclick="showDashboardView('activity', this); return false;"
+                >
+                    <span>◷</span>
+                    Activity
+                </a>
+
+            </nav>
+
+
+            <!-- SIDEBAR USER -->
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-user">
+
+                    <div class="avatar">U</div>
+
+                    <div>
+                        <strong>Verified User</strong>
+                        <small>Secure Account</small>
+                    </div>
+
+                </div>
+
+                <button class="logout-button" onclick="restart()">
+                    ↪ Logout
+                </button>
+
+            </div>
+
+        </aside>
+
+
+
+        <!-- DASHBOARD MAIN AREA -->
+
+        <section class="dashboard-main">
+
+
+            <!-- HEADER -->
+
+            <header class="dashboard-header">
+
+                <div>
+
+                    <p class="header-label">
+                        SECURE AUTHENTICATION PORTAL
+                    </p>
+
+                    <h1 id="pageTitle">Dashboard</h1>
+
+                    <p class="header-description" id="pageDescription">
+                        Welcome! Your identity has been successfully verified.
+                    </p>
+
+                </div>
+
+                <div class="header-profile">
+
+                    <div class="online-indicator"></div>
+
+                    <span>Account Secured</span>
+
+                    <div class="avatar">U</div>
+
+                </div>
+
+            </header>
+
+
+
+            <div class="dashboard-content">
+
+
+                <!-- ==================================
+                     DASHBOARD VIEW
+                =================================== -->
+
+                <div id="dashboardView">
+
+                    <!-- WELCOME BANNER -->
+
+                    <section class="welcome-banner">
+
+                        <div>
+
+                            <span class="welcome-tag">
+                                AUTHENTICATION SUCCESSFUL
+                            </span>
+
+                            <h2>Welcome to Your Dashboard!</h2>
+
+                            <p>
+                                Both authentication stages have been completed successfully.
+                                You now have access to your dashboard.
+                            </p>
+
+                        </div>
+
+                        <div class="welcome-shield">✓</div>
+
+                    </section>
+
+
+                    <!-- STATISTICS -->
+
+                    <section class="stats-grid">
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon purple">♙</div>
+
+                            <p>Account Status</p>
+
+                            <h2>Verified</h2>
+
+                            <span class="stat-positive">● Active</span>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon green">✓</div>
+
+                            <p>Password Verification</p>
+
+                            <h2>Successful</h2>
+
+                            <span class="stat-positive">● Completed</span>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon blue">⌑</div>
+
+                            <p>OTP Verification</p>
+
+                            <h2>Successful</h2>
+
+                            <span class="stat-positive">● Completed</span>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <div class="stat-icon orange">♧</div>
+
+                            <p>Security Level</p>
+
+                            <h2>2 Factors</h2>
+
+                            <span class="stat-positive">● Two-step demo</span>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- DASHBOARD INFORMATION -->
+
+                    <section class="dashboard-grid">
+
+
+                        <!-- SECURITY SUMMARY -->
+
+                        <div class="dashboard-panel">
+
+                            <div class="panel-heading">
+
+                                <div>
+                                    <h3>Security Overview</h3>
+                                    <p>Your authentication progress</p>
+                                </div>
+
+                                <span class="verified-badge">
+                                    ✓ Verified
+                                </span>
+
+                            </div>
+
+
+                            <div class="security-item">
+
+                                <div class="security-item-icon purple">
+                                    🔑
+                                </div>
+
+                                <div class="security-item-content">
+
+                                    <strong>Password Authentication</strong>
+
+                                    <small>
+                                        Password requirement satisfied
+                                    </small>
+
+                                </div>
+
+                                <span class="check-mark">✓</span>
+
+                            </div>
+
+
+                            <div class="security-item">
+
+                                <div class="security-item-icon blue">
+                                    ⌑
+                                </div>
+
+                                <div class="security-item-content">
+
+                                    <strong>OTP Authentication</strong>
+
+                                    <small>
+                                        Four-digit OTP format accepted
+                                    </small>
+
+                                </div>
+
+                                <span class="check-mark">✓</span>
+
+                            </div>
+
+
+                            <div class="security-status">
+
+                                <span>Overall Authentication</span>
+
+                                <strong>100%</strong>
+
+                            </div>
+
+                            <div class="progress-track">
+                                <div class="progress-fill"></div>
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ACTIVITY SUMMARY -->
+
+                        <div class="dashboard-panel">
+
+                            <div class="panel-heading">
+
+                                <div>
+                                    <h3>Recent Activity</h3>
+                                    <p>Authentication history for this session</p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="activity-item">
+
+                                <div class="activity-dot green-dot"></div>
+
+                                <div>
+                                    <strong>Password Verified</strong>
+                                    <small>First authentication completed</small>
+                                </div>
+
+                                <span class="activity-time">Completed</span>
+
+                            </div>
+
+
+                            <div class="activity-item">
+
+                                <div class="activity-dot blue-dot"></div>
+
+                                <div>
+                                    <strong>OTP Verified</strong>
+                                    <small>Second authentication completed</small>
+                                </div>
+
+                                <span class="activity-time">Completed</span>
+
+                            </div>
+
+
+                            <div class="activity-item">
+
+                                <div class="activity-dot green-dot"></div>
+
+                                <div>
+                                    <strong>Dashboard Access</strong>
+                                    <small>Secure access granted</small>
+                                </div>
+
+                                <span class="activity-time">Active</span>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- AUTHENTICATION SUMMARY -->
+
+                    <section class="dashboard-panel summary-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h3>Authentication Summary</h3>
+                                <p>Overview of your verification process</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="summary-grid">
+
+                            <div>
+                                <small>Authentication Method</small>
+                                <strong>Two-Factor Authentication</strong>
+                            </div>
+
+                            <div>
+                                <small>Password Rule</small>
+                                <strong>Minimum 8 Characters</strong>
+                            </div>
+
+                            <div>
+                                <small>OTP Rule</small>
+                                <strong>Exactly 4 Digits</strong>
+                            </div>
+
+                            <div>
+                                <small>Access Status</small>
+                                <strong class="success-text">Granted</strong>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     SECURITY OVERVIEW PAGE
+                =================================== -->
+
+                <div id="securityView" class="hidden">
+
+                    <section class="welcome-banner">
+
+                        <div>
+
+                            <span class="welcome-tag">
+                                SECURITY CENTER
+                            </span>
+
+                            <h2>Your Account is Verified</h2>
+
+                            <p>
+                                Both password and OTP authentication stages
+                                have been successfully completed.
+                            </p>
+
+                        </div>
+
+                        <div class="welcome-shield">✓</div>
+
+                    </section>
+
+
+                    <div class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h3>Security Overview</h3>
+                                <p>Detailed authentication status</p>
+                            </div>
+
+                            <span class="verified-badge">
+                                ✓ Verified
+                            </span>
+
+                        </div>
+
+
+                        <div class="security-item">
+
+                            <div class="security-item-icon purple">
+                                🔑
+                            </div>
+
+                            <div class="security-item-content">
+
+                                <strong>Password Authentication</strong>
+
+                                <small>
+                                    Minimum 8-character password requirement satisfied
+                                </small>
+
+                            </div>
+
+                            <span class="check-mark">✓</span>
+
+                        </div>
+
+
+                        <div class="security-item">
+
+                            <div class="security-item-icon blue">
+                                ⌑
+                            </div>
+
+                            <div class="security-item-content">
+
+                                <strong>OTP Authentication</strong>
+
+                                <small>
+                                    Exactly four numeric digits accepted
+                                </small>
+
+                            </div>
+
+                            <span class="check-mark">✓</span>
+
+                        </div>
+
+
+                        <div class="security-item">
+
+                            <div class="security-item-icon green">
+                                🛡️
+                            </div>
+
+                            <div class="security-item-content">
+
+                                <strong>Authentication Status</strong>
+
+                                <small>
+                                    Both verification stages completed
+                                </small>
+
+                            </div>
+
+                            <span class="check-mark">✓</span>
+
+                        </div>
+
+
+                        <div class="security-status">
+
+                            <span>Overall Authentication Progress</span>
+
+                            <strong>100%</strong>
+
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill"></div>
+                        </div>
+
+                    </div>
+
+
+                    <section class="dashboard-panel summary-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h3>Authentication Rules</h3>
+                                <p>Rules used in the DFA demonstration</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="summary-grid">
+
+                            <div>
+                                <small>Password DFA</small>
+                                <strong>At least 8 characters</strong>
+                            </div>
+
+                            <div>
+                                <small>OTP DFA</small>
+                                <strong>Exactly 4 digits</strong>
+                            </div>
+
+                            <div>
+                                <small>Authentication Method</small>
+                                <strong>Two-Factor Authentication</strong>
+                            </div>
+
+                            <div>
+                                <small>Final Result</small>
+                                <strong class="success-text">Accepted</strong>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+
+                <!-- ==================================
+                     ACTIVITY PAGE
+                =================================== -->
+
+                <div id="activityView" class="hidden">
+
+                    <section class="welcome-banner">
+
+                        <div>
+
+                            <span class="welcome-tag">
+                                SESSION HISTORY
+                            </span>
+
+                            <h2>Recent Activity</h2>
+
+                            <p>
+                                View the authentication events recorded
+                                during your current demonstration session.
+                            </p>
+
+                        </div>
+
+                        <div class="welcome-shield">◷</div>
+
+                    </section>
+
+
+                    <div class="dashboard-panel">
+
+                        <div class="panel-heading">
+
+                            <div>
+                                <h3>Authentication Activity</h3>
+                                <p>Current session activity details</p>
+                            </div>
+
+                            <span class="verified-badge">
+                                Session Complete
+                            </span>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-dot green-dot"></div>
+
+                            <div>
+                                <strong>Password Verification</strong>
+                                <small>First authentication stage accepted</small>
+                            </div>
+
+                            <span class="activity-time">Successful</span>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-dot blue-dot"></div>
+
+                            <div>
+                                <strong>OTP Verification</strong>
+                                <small>Second authentication stage accepted</small>
+                            </div>
+
+                            <span class="activity-time">Successful</span>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-dot green-dot"></div>
+
+                            <div>
+                                <strong>Dashboard Access</strong>
+                                <small>Access granted after both verifications</small>
+                            </div>
+
+                            <span class="activity-time">Successful</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FOOTER -->
+
+                <footer class="dashboard-footer">
+
+                    <span>© 2026 SecureAuth</span>
+
+                    <span>Two-Factor Authentication Using DFA</span>
+
+                    <span>Secure Access Portal</span>
+
+                </footer>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>
